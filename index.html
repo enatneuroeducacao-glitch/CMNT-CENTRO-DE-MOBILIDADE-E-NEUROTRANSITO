@@ -331,9 +331,24 @@ body.cmnt-guest #main>section.card>.grid article p{line-height:1.7}
 @media(max-width:600px){.cmnt-dialog-backdrop{align-items:flex-end;padding:0;background:rgba(5,13,25,.58)}.cmnt-dialog{width:100%;max-height:88vh;border-radius:22px 22px 0 0;border-bottom:0}.cmnt-comments-dialog{height:min(82vh,720px)}.cmnt-dialog-header{padding:18px 18px 14px}.cmnt-comments-list{padding:4px 18px 14px}.cmnt-comment-composer{padding:11px 14px calc(12px + env(safe-area-inset-bottom,0px));gap:8px}.cmnt-composer-avatar{width:34px;height:34px;flex-basis:34px}.cmnt-send-comment{padding:0 13px}.cmnt-share-dialog{padding-bottom:calc(17px + env(safe-area-inset-bottom,0px))}.cmnt-share-grid{padding:0 16px;gap:8px}.cmnt-share-option{min-height:82px}.cmnt-copy-share-link,.cmnt-native-share{width:calc(100% - 32px);margin-left:16px;margin-right:16px}.cmnt-share-note{margin-left:18px;margin-right:18px}}
 @media(prefers-reduced-motion:reduce){.cmnt-dialog-backdrop,.cmnt-dialog{animation:none}}
 </style>
+<style id="cmnt-startup-splash">
+#cmntStartup{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#020817;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+#cmntStartup img{display:block;width:100%;height:100%;object-fit:contain;max-width:100vw;max-height:100dvh}
+#cmntStartup.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-width:700px){#cmntStartup img{object-fit:cover}}
+@media(prefers-reduced-motion:reduce){#cmntStartup{transition:none}}
+</style>
 </head>
 <body>
-<div id="app"><div style="min-height:100vh;display:grid;place-items:center;background:#f4f7fa;font-family:system-ui,sans-serif"><div style="text-align:center;padding:30px"><div style="font-size:28px;font-weight:900;color:#07111f">ENAT</div><div style="margin-top:10px;color:#64748b">Carregando a rede social...</div></div></div></div><div id="modal"></div><div id="toast" class="fixed right-4 bottom-20 md:bottom-5 z-[90] space-y-2"></div>
+<div id="app"><div style="min-height:100vh;display:grid;place-items:center;background:#f4f7fa;font-family:system-ui,sans-serif"><div style="text-align:center;padding:30px"><div style="font-size:28px;font-weight:900;color:#07111f">ENAT</div><div style="margin-top:10px;color:#64748b">Carregando a rede social...</div></div></div></div><div id="cmntStartup" role="status" aria-live="polite"><img src="/neurotransito-enat-splash.svg" alt="Neurociência Aplicada ao Trânsito e ENAT" fetchpriority="high"></div><div id="modal"></div><div id="toast" class="fixed right-4 bottom-20 md:bottom-5 z-[90] space-y-2"></div>
+<script>
+window.cmntStartupStartedAt=Date.now();
+window.cmntHideStartup=function(){
+ var el=document.getElementById('cmntStartup');if(!el)return;
+ var delay=Math.max(0,1500-(Date.now()-window.cmntStartupStartedAt));
+ setTimeout(function(){el.classList.add('is-hidden');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},400)},delay);
+};
+</script>
 <script>
 /* Diagnóstico independente: permanece funcional mesmo se o script principal tiver erro de sintaxe. */
 (function(){
@@ -1954,11 +1969,11 @@ function startCmntApp(){
   var watchdog=setTimeout(function(){
     var a=document.getElementById('app');
     if(a&&a.innerText&&a.innerText.indexOf('Carregando a rede social')>=0){
-      bootError(new Error('A inicialização do Supabase demorou mais que o limite de segurança. A interface foi interrompida para evitar uma tela infinita.'));
+      if(window.cmntHideStartup)window.cmntHideStartup();bootError(new Error('A inicialização do Supabase demorou mais que o limite de segurança. A interface foi interrompida para evitar uma tela infinita.'));
     }
   },10000);
   db.auth.onAuthStateChange(function(event){if(event==='PASSWORD_RECOVERY'){setTimeout(passwordRecovery,0);return}if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='USER_UPDATED'){setTimeout(init,0)}});if(new URLSearchParams(window.location.search).get('recovery')==='1'){setTimeout(passwordRecovery,0)}
-  init().finally(function(){clearTimeout(watchdog)});
+  init().finally(function(){clearTimeout(watchdog);if(window.cmntHideStartup)window.cmntHideStartup()});
 }
 if(db){startCmntApp()}else{import('https://esm.sh/@supabase/supabase-js@2?bundle').then(function(mod){if(!mod||typeof mod.createClient!=='function')throw new Error('O módulo alternativo não exportou createClient.');window.supabase={createClient:mod.createClient};db=mod.createClient(SUPABASE_URL,KEY);startCmntApp()}).catch(function(e){console.error('Supabase fallback module failed:',e);bootError(new Error('Não foi possível carregar o cliente Supabase pelos provedores disponíveis. Detalhe: '+(e&&e.message?e.message:String(e))))})}
 </script>
