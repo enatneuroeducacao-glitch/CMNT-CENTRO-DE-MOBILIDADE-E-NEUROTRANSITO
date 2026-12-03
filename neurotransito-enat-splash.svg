@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Neurociência Aplicada ao Trânsito e ENAT</title>
+<desc id="desc">Abertura institucional do Neurotrânsito com as marcas Neurociência Aplicada ao Trânsito e ENAT.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#020817"/><stop offset=".55" stop-color="#071c36"/><stop offset="1" stop-color="#020817"/></linearGradient>
+ <radialGradient id="blue"><stop stop-color="#087bd8" stop-opacity=".38"/><stop offset="1" stop-color="#087bd8" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gold"><stop stop-color="#d58a16" stop-opacity=".25"/><stop offset="1" stop-color="#d58a16" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metalBlue" x2="0" y2="1"><stop stop-color="#9ceaff"/><stop offset=".35" stop-color="#168de8"/><stop offset="1" stop-color="#063b91"/></linearGradient>
+ <linearGradient id="metalGold" x2="0" y2="1"><stop stop-color="#fff1a3"/><stop offset=".45" stop-color="#ffb323"/><stop offset="1" stop-color="#9c4b05"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<ellipse cx="410" cy="390" rx="520" ry="470" fill="url(#blue)"/>
+<ellipse cx="1190" cy="390" rx="520" ry="470" fill="url(#gold)"/>
+<path d="M0 760 Q400 690 800 760 T1600 760 V900 H0Z" fill="#031020"/>
+<path d="M0 760 Q400 690 800 760 T1600 760" fill="none" stroke="#1d6b9d" stroke-width="3" opacity=".55"/>
+<path d="M800 900 L770 755 L830 755Z" fill="#12314b" opacity=".8"/>
+<path d="M800 900 L795 755 M800 900 L805 755" stroke="#d9e9f8" stroke-width="4" stroke-dasharray="24 20" opacity=".8"/>
+<ellipse cx="800" cy="756" rx="500" ry="70" fill="#0b8de0" opacity=".12" filter="url(#glow)"/>
+<!-- left brand frame -->
+<ellipse cx="405" cy="380" rx="360" ry="330" fill="none" stroke="#168de8" stroke-width="3" opacity=".8"/>
+<ellipse cx="405" cy="380" rx="346" ry="316" fill="none" stroke="#f2a51b" stroke-width="1.5" opacity=".55"/>
+<!-- wings -->
+<g fill="url(#metalGold)" stroke="#f7b83c" stroke-width="2">
+ <path d="M380 250 C260 100 160 105 110 190 C210 160 255 245 345 315Z"/>
+ <path d="M360 280 C230 205 125 230 85 315 C205 275 260 340 345 365Z"/>
+ <path d="M350 330 C215 300 145 355 125 425 C235 360 285 410 355 415Z"/>
+ <path d="M360 375 C250 400 215 470 235 525 C300 445 335 455 385 445Z"/>
+ <path d="M430 250 C550 100 650 105 700 190 C600 160 555 245 465 315Z"/>
+ <path d="M450 280 C580 205 685 230 725 315 C605 275 550 340 465 365Z"/>
+ <path d="M460 330 C595 300 665 355 685 425 C575 360 525 410 455 415Z"/>
+ <path d="M450 375 C560 400 595 470 575 525 C510 445 475 455 425 445Z"/>
+</g>
+<g fill="none" stroke="#0c8fe8" stroke-width="17" stroke-linecap="round">
+ <path d="M340 290 Q270 360 345 435"/><path d="M470 290 Q540 360 465 435"/>
+</g>
+<!-- neural brain icon -->
+<g transform="translate(405 260)">
+ <path d="M0 -125 C-82 -160 -145 -95 -126 -28 C-169 22 -120 88 -67 83 C-35 130 -5 104 0 78Z" fill="#073b83" stroke="#48caff" stroke-width="6"/>
+ <path d="M0 -125 C82 -160 145 -95 126 -28 C169 22 120 88 67 83 C35 130 5 104 0 78Z" fill="#073b83" stroke="#48caff" stroke-width="6"/>
+ <g fill="#a9f4ff" stroke="#0da9ff" stroke-width="2">
+  <circle cx="-86" cy="-80" r="8"/><circle cx="-112" cy="-25" r="8"/><circle cx="-75" cy="30" r="9"/><circle cx="-28" cy="-42" r="9"/><circle cx="-28" cy="62" r="8"/>
+  <circle cx="86" cy="-80" r="8"/><circle cx="112" cy="-25" r="8"/><circle cx="75" cy="30" r="9"/><circle cx="28" cy="-42" r="9"/><circle cx="28" cy="62" r="8"/>
+ </g>
+ <g stroke="#39c9ff" stroke-width="3" opacity=".9"><path d="M-86 -80L-112 -25L-75 30L-28 -42L-28 62M86 -80L112 -25L75 30L28 -42L28 62M-28 -42H28"/></g>
+</g>
+<!-- roadway and caduceus motif -->
+<path d="M330 420 Q405 365 480 420 Q520 455 470 490 L405 545 L340 490 Q290 455 330 420Z" fill="#263c50" stroke="#e7a52a" stroke-width="7"/>
+<path d="M405 405 V550" stroke="#f3f6fb" stroke-width="5" stroke-dasharray="15 12"/>
+<path d="M385 455 C315 485 350 535 405 520 C460 505 495 555 425 585 C365 610 355 650 405 680" fill="none" stroke="#f4a51c" stroke-width="16" stroke-linecap="round"/>
+<path d="M425 455 C495 485 460 535 405 520 C350 505 315 555 385 585 C445 610 455 650 405 680" fill="none" stroke="#078ce7" stroke-width="16" stroke-linecap="round"/>
+<text x="405" y="665" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="url(#metalBlue)" stroke="#06336d" stroke-width="1">NEUROCIÊNCIA</text>
+<path d="M105 685 H705" stroke="#e9a528" stroke-width="7"/>
+<text x="405" y="730" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="900" letter-spacing="2" fill="#f4f7fb">APLICADA AO TRÂNSITO</text>
+<text x="405" y="775" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="1.5" fill="#8fdfff">COMPREENDER • DECIDIR • RESPONSABILIZAR • PROTEGER VIDAS</text>
+<!-- right ENAT seal -->
+<circle cx="1190" cy="380" r="335" fill="#06182d" stroke="#e9a528" stroke-width="5"/>
+<circle cx="1190" cy="380" r="315" fill="none" stroke="#38b9f5" stroke-width="3"/>
+<path d="M890 355 A300 300 0 0 1 1190 80 L1190 355Z" fill="#082b52" stroke="#3ebcf4" stroke-width="3"/>
+<path d="M1190 80 A300 300 0 0 1 1490 355 L1190 355Z" fill="#8c5310" stroke="#ffc24b" stroke-width="3"/>
+<!-- split brain on seal -->
+<path d="M1190 145 C1120 95 1030 135 1035 225 C980 280 1040 335 1120 315 C1150 350 1185 325 1190 300Z" fill="#063b83" stroke="#70d8ff" stroke-width="5"/>
+<path d="M1190 145 C1260 95 1350 135 1345 225 C1400 280 1340 335 1260 315 C1230 350 1195 325 1190 300Z" fill="#b87514" stroke="#ffda7c" stroke-width="5"/>
+<g fill="none" stroke-width="3"><path d="M1065 205L1110 175L1150 220L1125 275L1080 255M1315 205L1270 175L1230 220L1255 275L1300 255" stroke="#a4e8ff"/><path d="M1190 150V305" stroke="#fff0c1"/></g>
+<text x="1190" y="425" text-anchor="middle" font-family="Arial,sans-serif" font-size="118" font-weight="900" fill="url(#metalGold)" stroke="#06182d" stroke-width="3">ENAT</text>
+<text x="1190" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" letter-spacing="1" fill="#f4f7fb">ENSINO NEUROEDUCACIONAL</text>
+<text x="1190" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" letter-spacing="2" fill="#f4f7fb">APLICADO AO TRÂNSITO</text>
+<path d="M930 545 H1450" stroke="#e9a528" stroke-width="5"/>
+<g fill="#173b59" stroke="#4caee8" stroke-width="2"><rect x="930" y="565" width="520" height="80" rx="12"/></g>
+<text x="1190" y="600" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="900" fill="#f6c85b">CMNT</text>
+<text x="1190" y="628" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1" fill="#eaf5ff">CENTRO DE MOBILIDADE E NEUROTRÂNSITO</text>
+<!-- startup status -->
+<rect x="510" y="820" width="580" height="10" rx="5" fill="#102d4c" stroke="#168de8" stroke-width="2"/>
+<rect x="514" y="824" width="165" height="2" rx="1" fill="#36caff"/>
+<text x="800" y="865" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#eaf5ff">CARREGANDO O NEUROTRÂNSITO...</text>
+</svg>
